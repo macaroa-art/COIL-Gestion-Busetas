@@ -33,6 +33,10 @@ class Buseta:
         return True
 
     def registrar_bajada(self, cantidad):
+        if not self.en_servicio:
+            print("La buseta no está en servicio.")
+            return False
+
         if not isinstance(cantidad, int) or cantidad <= 0:
             print("La cantidad debe ser positiva.")
             return False
